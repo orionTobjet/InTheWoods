@@ -4,20 +4,13 @@
 
 
 
-int main(){
-    InitWindow(500, 500 , " game");
-    while(!WindowShouldClose()){
-        BeginDrawing();
-        DrawRectangle(12, 10 , 40, 40, YELLOW);
-        EndDrawing();
-    }
+#include "Game.hpp"
 
-    CloseWindow();
-
-
+int main() {
+    Game game;
+    game.run();
     return 0;
 }
-
 
 
 

@@ -3,7 +3,7 @@
 #include <vector>
 #include "raylib.h"
 #include "Player.hpp"
-#include "Obastacle.hpp"
+#include "Obstacle.hpp"
 
 
 class Game{

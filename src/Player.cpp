@@ -12,7 +12,7 @@ Player::Player(int x, int y,  float w , float h, float sp){
 
 
 void Player::load(){
-    this->tex = LoadTexture("assets/jsp_frr.png");
+    this->tex = LoadTexture("assets/perso.png");
 }
 
 void Player::unload(){
@@ -36,9 +36,9 @@ void Player::goRight(float dt){
 }   
 
 
-void Player::draw(){
-    DrawRectangleRec(getRectangle(), YELLOW);
-
+void Player::draw() {
+    Rectangle source = {0, 0, (float)tex.width, (float)tex.height};
+    DrawTexturePro(tex, source, getRectangle(), {0, 0}, 0.0f, WHITE);
 }
 
 

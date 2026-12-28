@@ -3,8 +3,8 @@ namespace {
     constexpr int   WINDOW_WIDTH  = 500;
     constexpr int   WINDOW_HEIGHT = 500;
 
-    constexpr float PLAYER_WIDTH  = 40.0f;
-    constexpr float PLAYER_HEIGHT = 40.0f;
+    constexpr float PLAYER_WIDTH  = 140.0f;
+    constexpr float PLAYER_HEIGHT = 160.0f;
     constexpr float PLAYER_SPEED  = 300.0f;
 
     // centré, à 30 px du bas
@@ -17,6 +17,8 @@ score(0)
 {
 
     InitWindow(500,500, "InTheWoods");
+    background = LoadTexture("assets/background.png");
+    player.load();  
     SetTargetFPS(60);
 }
 
@@ -24,6 +26,7 @@ score(0)
 
 Game::~Game() {
     player.unload();
+    UnloadTexture(background);
     CloseWindow();
 }
 
@@ -41,14 +44,19 @@ void Game::update(float dt){
 void Game::draw(){
     BeginDrawing();
     ClearBackground(BLACK);
+
+
+    Rectangle source = {0, 0, (float)background.width, (float)background.height};
+    Rectangle dest = {0, 0, (float)WINDOW_WIDTH, (float)WINDOW_HEIGHT};
+    DrawTexturePro(background, source, dest, {0, 0}, 0.0f, WHITE);
     player.draw();
     EndDrawing();
 }
 
 
 void Game::run(){
-    float dt = GetFrameTime();
     while(!WindowShouldClose()){
+        float dt = GetFrameTime();
         update(dt);
         draw();
     }

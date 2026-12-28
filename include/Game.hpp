@@ -12,6 +12,7 @@ class Game{
     std::vector<Obstacle> obstacles ;
     bool gameIsOver = false ;
     int score = 0;
+    Texture2D background{};
     void update(float dt);
     void draw();
 
